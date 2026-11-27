@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Object Lab</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: system-ui, sans-serif; color: #f4f4f5;
+    background: radial-gradient(circle at top, #34305c, #11111b 58%);
+  }
+  main {
+    width: min(100%, 560px); padding: 28px; border: 1px solid #ffffff24;
+    border-radius: 24px; background: #ffffff0d; text-align: center;
+    box-shadow: 0 24px 70px #0007; backdrop-filter: blur(12px);
+  }
+  .eyebrow { color: #b7a8ff; letter-spacing: .16em; font-size: .75rem; font-weight: 700; }
+  h1 { margin: 10px 0 8px; font-size: clamp(2rem, 7vw, 3rem); }
+  .sub { color: #c5c4d2; margin: 0 0 24px; }
+  .object {
+    min-height: 210px; display: grid; place-items: center; margin: 18px 0;
+    border-radius: 20px; background: linear-gradient(135deg, #ffffff12, #ffffff05);
+    border: 1px solid #ffffff1c;
+  }
+  #emoji { font-size: 6rem; filter: drop-shadow(0 12px 14px #0008); }
+  #name { font-size: 1.55rem; font-weight: 800; margin: 12px 0 5px; }
+  #description { color: #c5c4d2; min-height: 48px; margin: 0 auto 20px; max-width: 420px; }
+  button {
+    border: 0; border-radius: 999px; padding: 13px 22px; font-size: 1rem;
+    font-weight: 800; cursor: pointer; color: #171326; background: #c4b5fd;
+  }
+  button:hover { transform: translateY(-1px); background: #ddd6fe; }
+  button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+  footer { margin-top: 22px; color: #8f8da2; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">A TINY CREATIVE EXPERIMENT</div>
+  <h1>Random Object Lab</h1>
+  <p class="sub">Discover an unexpected object with one click.</p>
+  <section class="object" aria-live="polite">
+    <div>
+      <div id="emoji" aria-hidden="true">🪐</div>
+      <div id="name">Pocket Planet</div>
+      <p id="description">A tiny world that glows softly when the room gets quiet.</p>
+    </div>
+  </section>
+  <button id="generate">Generate another object ✨</button>
+  <footer>Made as a beginner-friendly web project · HTML, CSS & JavaScript</footer>
+</main>
+<script>
+const objects = [
+  ["🧭", "Compass of Echoes", "A compass that points toward the most interesting sound nearby."],
+  ["🍄", "Moonlight Mushroom", "A small glowing mushroom from an imaginary midnight forest."],
+  ["🛹", "Cloud Skateboard", "A floating board designed for smooth rides through the clouds."],
+  ["🫖", "Time-Traveller Teapot", "A teapot that serves a different imaginary era with every cup."],
+  ["🔮", "Pocket Planet", "A tiny world that glows softly when the room gets quiet."],
+  ["🪁", "Wind Collector", "A colorful kite that gathers breezes and releases them as music."],
+  ["🪴", "Robot Seedling", "A little plant with a curious robot heart and solar-powered leaves."],
+  ["💎", "Crystal Lantern", "A clear crystal that turns ordinary light into rainbow patterns."],
+  ["🧸", "Adventure Bear", "A tiny explorer carrying a map to places that do not exist yet."],
+  ["🧲", "Magnet Boots", "Imaginary boots that let their wearer stroll along metal walls."]
+];
+const emoji = document.querySelector("#emoji");
+const name = document.querySelector("#name");
+const description = document.querySelector("#description");
+const button = document.querySelector("#generate");
+let previous = -1;
+button.addEventListener("click", () => {
+  let index;
+  do { index = Math.floor(Math.random() * objects.length); } while (index === previous);
+  previous = index;
+  [emoji.textContent, name.textContent, description.textContent] = objects[index];
+});
+</script>
+</body>
+</html>
